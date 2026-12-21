@@ -24,3 +24,6 @@ dist/
 
 # Local query tracking logs
 logs/
+
+# macOS Finder metadata
+.DS_Store

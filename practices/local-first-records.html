@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en-CA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Keep records local first, with encrypted backups - OpenWealth Practices</title>
+    <meta name="description" content="Keep household financial records as plain files you control, with version history and encrypted backups." />
+    <link rel="stylesheet" href="./practices.css" />
+    <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header>
+      <nav aria-label="Site">
+        <ul>
+          <li><a href="../index.html">OpenWealth planner</a></li>
+          <li><a href="./index.html">Practices</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <h1>Keep records local first, with encrypted backups</h1>
+      <p class="lede">
+        Your financial records should outlive any app, bank website or subscription. I keep the main copy as plain
+        files on a computer I control, keep a history of every change, and back them up only in encrypted form.
+      </p>
+
+      <div class="note">
+        <p>General information, not advice. Adapt the details to your own household and tools.</p>
+      </div>
+
+      <h2 id="plain-files">Plain, open files are the main copy</h2>
+      <p>
+        Use formats that any tool will still open in twenty years: CSV for tables, YAML or JSON for structured
+        records, Markdown or plain text for notes, and the PDF statements as downloaded. Spreadsheets, budgeting
+        apps and this planner are then ways of looking at the files, not the place the data lives.
+      </p>
+      <p>A simple layout:</p>
+      <ul>
+        <li><code>ledger/contributions.csv</code>: the <a href="./contribution-ledger.html">contribution ledger</a></li>
+        <li><code>balances/2026-12.csv</code>: one file per month of balances</li>
+        <li><code>cra/</code>: CRA figures, with the date and where each came from</li>
+        <li><code>reviews/2026-12.md</code>: the <a href="./monthly-review.html">monthly review</a> note</li>
+        <li><code>statements/</code>: original statements, unchanged</li>
+      </ul>
+
+      <h2 id="history">Keep a history of every change</h2>
+      <p>
+        Put the records folder under version control, for example a local git repository, and save a version after
+        each monthly review. You can then see exactly what changed and when, and undo a mistake. This works entirely
+        on your own computer. It does not need a hosting service.
+      </p>
+
+      <h2 id="what-not-to-keep">What not to keep in the records</h2>
+      <ul>
+        <li>Passwords and online banking sign-in details: keep those in a password manager.</li>
+        <li>Full account numbers: a short label or the last few digits is enough to tell accounts apart.</li>
+        <li>
+          Government identity numbers: only where a document needs them, and then only inside the encrypted archive.
+        </li>
+      </ul>
+
+      <h2 id="public-private">Keep public and private apart</h2>
+      <p>
+        Methods and code can be shared. Household data cannot. OpenWealth is an example: the planner and these guides
+        are public, while a household's figures stay in the browser's local storage or in files the household exports.
+        If you keep your own scripts in a repository with a remote copy, list the data folders in its ignore file so
+        they can never be pushed by accident.
+      </p>
+
+      <h2 id="backups">Back up only encrypted copies</h2>
+      <ol>
+        <li>
+          Make an archive of the records folder and encrypt it with a well-reviewed tool, such as
+          <a href="https://gnupg.org/">GnuPG</a> or <a href="https://age-encryption.org/">age</a>.
+        </li>
+        <li>
+          Use a long passphrase or key, and keep it in a password manager. Never store it next to the backups.
+        </li>
+        <li>
+          Keep copies in more than one place, with at least one away from home. A private repository or a cloud
+          folder is fine for this, because the provider only ever holds the encrypted file.
+        </li>
+        <li>
+          Restore a backup to a scratch folder from time to time and check that it opens. A backup you have never
+          restored is only a hope.
+        </li>
+      </ol>
+
+      <h2 id="continuity">Plan for someone else to find it</h2>
+      <p>
+        If you were ill or away, could another person in the household find the records and open the backups? Write
+        down where they are and how to decrypt them, and keep that note somewhere safe that they know about.
+      </p>
+
+      <h2 id="retention">How long to keep things</h2>
+      <p>
+        The CRA says to keep tax documents and records for at least six years, including copies of returns and
+        notices of assessment. Keeping the review notes and ledger for longer costs little and helps when a
+        question goes back further.
+      </p>
+
+      <h2 id="sources">Sources</h2>
+      <ul class="sources">
+        <li>
+          CRA,
+          <a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/long-should-you-keep-your-income-tax-records.html">How long should you keep your income tax records?</a>
+          (checked 2026-12-20)
+        </li>
+      </ul>
+    </main>
+
+    <footer>
+      <p>General information about Canadian rules and my own practices, not financial advice. Last reviewed 2026-12-20.</p>
+      <p>
+        Text by Mike Gifford, licensed under
+        <a href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0</a>.
+        Code licensed under the
+        <a href="https://github.com/mgifford/OpenWealth/blob/main/LICENSE">GNU Affero General Public License 3.0 or later</a>.
+      </p>
+    </footer>
+  </body>
+</html>

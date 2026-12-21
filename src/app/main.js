@@ -524,7 +524,11 @@ function syncWizardUi() {
 
   document.querySelectorAll("button.wizard-step").forEach((button) => {
     const isActive = button.dataset.step === step.id;
-    button.setAttribute("aria-selected", String(isActive));
+    if (isActive) {
+      button.setAttribute("aria-current", "step");
+    } else {
+      button.removeAttribute("aria-current");
+    }
     button.dataset.active = isActive ? "true" : "false";
   });
 

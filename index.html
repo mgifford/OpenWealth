@@ -22,6 +22,7 @@
         --danger: #9f2424;
         --card: #ffffff;
         --border: #d7d0c1;
+        --on-accent: #ffffff;
       }
 
       :root[data-theme="light"] {
@@ -35,6 +36,7 @@
         --danger: #9f2424;
         --card: #ffffff;
         --border: #d7d0c1;
+        --on-accent: #ffffff;
       }
 
       :root[data-theme="dark"] {
@@ -48,6 +50,7 @@
         --danger: #ff8787;
         --card: #173035;
         --border: #31535a;
+        --on-accent: #0f1a1c;
       }
 
       @media (prefers-color-scheme: dark) {
@@ -61,6 +64,7 @@
           --danger: #ff8787;
           --card: #173035;
           --border: #31535a;
+          --on-accent: #0f1a1c;
         }
       }
 
@@ -352,7 +356,7 @@
         left: 0.75rem;
         top: -44px;
         background: var(--accent-strong);
-        color: #fff;
+        color: var(--on-accent);
         padding: 0.45rem 0.7rem;
         border-radius: 8px;
         z-index: 10;
@@ -428,7 +432,7 @@
 
       button {
         background: var(--accent);
-        color: #fff;
+        color: var(--on-accent);
         border: none;
         font-weight: 600;
         cursor: pointer;
@@ -536,6 +540,10 @@
     <main id="main-content">
       <h1>OpenWealth</h1>
       <p class="lede">Privacy-first Canadian planning dashboard with deterministic scenarios and portable reports.</p>
+      <p>
+        Read the <a href="./practices/index.html">Practices guides</a> on keeping a contribution ledger, funding a
+        near-term goal, monthly reviews, local-first records and using AI tools safely.
+      </p>
       <div class="toolbar">
         <button id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Toggle light and dark theme">
           <svg aria-hidden="true" class="theme-icon sun-icon" viewBox="0 0 24 24">
@@ -578,7 +586,7 @@
       <section aria-labelledby="wizard-heading">
         <h2 id="wizard-heading">Guided Retirement Wizard<a class="heading-anchor" href="#wizard-heading" aria-label="Link to Guided Retirement Wizard section">§</a></h2>
         <p>Follow a structured planning flow: About You -> Savings -> Income -> Benefits -> Market Assumptions -> Results.</p>
-        <div class="grid" id="wizard-steps" role="tablist" aria-label="Guided wizard steps">
+        <div class="grid" id="wizard-steps" role="group" aria-label="Guided wizard steps">
           <button class="wizard-step" type="button" data-step="about-you">1. About You</button>
           <button class="wizard-step" type="button" data-step="savings">2. Savings</button>
           <button class="wizard-step" type="button" data-step="income">3. Income</button>
@@ -1092,7 +1100,7 @@
           <button id="export-household-yaml" type="button">Save profile to YAML file</button>
           <button id="import-household-yaml" type="button">Load saved YAML profile</button>
         </div>
-        <input id="household-yaml-file" class="sr-only" type="file" accept=".yaml,.yml,text/yaml,application/x-yaml" />
+        <input id="household-yaml-file" type="file" accept=".yaml,.yml,text/yaml,application/x-yaml" aria-label="Saved YAML profile file" hidden />
       </section>
 
       <section aria-labelledby="prompt-package-heading">

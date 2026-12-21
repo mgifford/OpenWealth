@@ -8,6 +8,7 @@ on:
       - "index.html"
       - "inflation-meter.html"
       - "liquidity-levers.html"
+      - "practices/**"
       - "scripts/build.mjs"
       - "tests/fixtures/reports/**"
       - "package.json"
@@ -20,6 +21,7 @@ on:
       - "index.html"
       - "inflation-meter.html"
       - "liquidity-levers.html"
+      - "practices/**"
       - "scripts/build.mjs"
       - "tests/fixtures/reports/**"
       - "package.json"
@@ -72,6 +74,12 @@ jobs:
       - name: Scan standalone liquidity levers page
         run: npx --yes pa11y-ci --config .pa11yci.json http://127.0.0.1:4173/liquidity-levers.html
 
+      - name: Scan Practices guides
+        run: |
+          for page in index contribution-ledger near-term-cash-fund monthly-review local-first-records llm-guardrails; do
+            npx --yes pa11y-ci --config .pa11yci.json "http://127.0.0.1:4173/practices/${page}.html"
+          done
+
       - name: Scan generated report HTML fixture
         run: npx --yes pa11y-ci --config .pa11yci.json http://127.0.0.1:4173/a11y/report.html
 
@@ -90,6 +98,7 @@ jobs:
             echo "- target: dist/index.html";
             echo "- target: dist/inflation-meter.html";
             echo "- target: dist/liquidity-levers.html";
+            echo "- target: dist/practices/*.html";
             echo "- target: dist/a11y/report.html";
             echo "- engine: pa11y-ci";
             echo "- result: pass";

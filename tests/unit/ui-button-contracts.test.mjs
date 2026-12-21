@@ -38,6 +38,13 @@ test("ui contract: guided wizard step buttons are present", () => {
   assert.match(indexHtml, /data-step=["']results["']/);
 });
 
+test("ui contract: wizard steps mark the current step without tab roles", () => {
+  assert.match(indexHtml, /id="wizard-steps" role="group"/);
+  assert.doesNotMatch(indexHtml, /role="tablist"/);
+  assert.ok(appMain.includes('setAttribute("aria-current", "step")'));
+  assert.ok(!appMain.includes("aria-selected"));
+});
+
 test("ui contract: market preset buttons are visible with expected assumptions", () => {
   const presetMatches = indexHtml.match(/class=["']market-preset["']/g) ?? [];
   assert.ok(presetMatches.length >= 3, "expected at least 3 market preset buttons");

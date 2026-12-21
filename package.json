@@ -2,6 +2,7 @@
   "name": "openwealth",
   "version": "0.1.0",
   "private": true,
+  "license": "AGPL-3.0-or-later",
   "description": "Open, privacy-first Canadian scenario planning app.",
   "type": "module",
   "scripts": {

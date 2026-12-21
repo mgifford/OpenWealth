@@ -34,6 +34,7 @@ for (const name of pages) {
     assert.ok(html.includes('<main id="main-content">'), "main landmark");
     assert.ok(html.includes("not financial advice"), "advice disclaimer");
     assert.ok(!html.includes("fonts.googleapis.com"), "no third-party font requests");
+    assert.ok(html.includes("https://creativecommons.org/licenses/by-sa/4.0/"), "content licence");
   });
 }
 

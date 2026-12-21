@@ -166,3 +166,11 @@ CRA, FCAC, and community resources listed at the end of that document.
 - Continue UI polish and richer accessibility coverage for end-to-end flows
 - Expand report artifact interoperability and import/export tooling
 - Add more scenario regression fixtures for release confidence
+
+## Licence
+
+Copyright (C) 2026 Mike Gifford
+
+- Code: GNU Affero General Public License v3.0 or later (AGPL-3.0-or-later). See [LICENSE](LICENSE).
+- Written content (the text of the guides in `practices/` and the documents in `docs/`): Creative Commons
+  Attribution-ShareAlike 4.0 International (CC BY-SA 4.0). See [LICENSE-CONTENT.md](LICENSE-CONTENT.md).

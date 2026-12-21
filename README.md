@@ -66,6 +66,7 @@ tests/
 
 data/public/
 examples/
+practices/
 
 kitty-specs/
   001-privacy-first-investment-context-dashboard/
@@ -143,10 +144,17 @@ kitty-specs/
   3. Trigger GitHub workflows via `workflow_dispatch` and verify artifacts/retention in Actions UI.
   4. Confirm Pages deploys from GitHub Actions and renders expected app shell on `main`.
 
+## Practices
+
+The [Practices guides](https://mgifford.github.io/OpenWealth/practices/) (source in `practices/`) describe how the
+maintainer keeps a ledger of registered-plan contributions, funds near-term goals, runs a monthly review, keeps
+records local first with encrypted backups, and uses AI tools with personal finances. They are general information
+with synthetic examples, and cite CRA and Bank of Canada sources with the date each was checked.
+
 ## Learning Resources
 
 See [docs/investment-reading-list.md](docs/investment-reading-list.md) for a curated list
-of investment books aligned with OpenWealth's evidence-based, long-term planning philosophy.
+of books aligned with OpenWealth's evidence-based, sufficiency- and values-led planning philosophy.
 The list also includes guidance on which principles from that literature should inform LLM
 assistant behaviour within the tool.
 

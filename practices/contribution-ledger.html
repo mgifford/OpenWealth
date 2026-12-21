@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en-CA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Keep one ledger of registered-plan contributions - OpenWealth Practices</title>
+    <meta name="description" content="Track TFSA, RRSP, FHSA and RESP contributions across institutions in one ledger and check it against CRA figures." />
+    <link rel="stylesheet" href="./practices.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header>
+      <nav aria-label="Site">
+        <ul>
+          <li><a href="../index.html">OpenWealth planner</a></li>
+          <li><a href="./index.html">Practices</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <h1>Keep one ledger of registered-plan contributions</h1>
+      <p class="lede">
+        Contribution room belongs to a person, not to a bank. Each institution only sees its own deposits, so the
+        only complete picture is one you keep yourself.
+      </p>
+
+      <div class="note">
+        <p>
+          General information, not advice. The people, institutions and amounts below are made up. Limits were
+          checked against the sources at the end of this page.
+        </p>
+      </div>
+
+      <h2 id="why">Why one ledger</h2>
+      <p>
+        Many households have a TFSA at one bank, an RRSP at a brokerage and a workplace plan somewhere else. Every
+        institution will happily accept a deposit, because none of them knows what you did elsewhere. Over-contributing
+        to a TFSA, an FHSA or an RESP, or going too far over an RRSP deduction limit, is taxed at 1% per month on the
+        excess for as long as it stays in the plan.
+      </p>
+      <p>
+        The CRA sees everything, but only after institutions report it. Its figures are the authority on where you
+        started the year. Your ledger is how you know what has happened since.
+      </p>
+
+      <h2 id="what-to-record">What to record</h2>
+      <p>Keep one row per event, in a spreadsheet or a plain CSV file, for every person and every plan:</p>
+      <ul>
+        <li><strong>Date</strong> of the transaction, as shown on the statement.</li>
+        <li><strong>Person</strong> whose room is affected (the holder or annuitant).</li>
+        <li><strong>Contributor</strong>, when it is someone else, as with spousal RRSPs and RESPs.</li>
+        <li><strong>Plan type</strong>: TFSA, RRSP, spousal RRSP, FHSA or RESP.</li>
+        <li><strong>Institution</strong>, by name or a short label. Do not store full account numbers.</li>
+        <li>
+          <strong>Kind</strong>: contribution, withdrawal, direct transfer in, direct transfer out, or CRA figure.
+        </li>
+        <li><strong>Amount</strong>.</li>
+        <li><strong>Tax year</strong> you intend a contribution to count for, where that choice exists.</li>
+        <li><strong>Source</strong>: the statement, slip or CRA page you took the figure from.</li>
+        <li><strong>Confirmed</strong>: yes once the institution's statement or the CRA agrees.</li>
+      </ul>
+
+      <h2 id="cra-figures">Treat CRA figures as evidence</h2>
+      <p>
+        Record each CRA figure as its own row, such as the RRSP deduction limit on a notice of assessment or the TFSA
+        room shown in CRA My Account, with the date it applies to and where you saw it. Then calculate forward from it
+        using your own rows.
+      </p>
+      <p>
+        When your ledger and the CRA disagree, do not quietly change either one. List every row since the CRA
+        figure's date, compare them with the institutions' statements and slips, and look for a transfer that was
+        processed as a withdrawal and a new deposit, or a deposit counted in the wrong year. If the difference is
+        still there, ask the institution or the CRA.
+      </p>
+
+      <h2 id="tfsa-example">A TFSA example</h2>
+      <p>
+        Person A's CRA figure says they had 10,000 of TFSA room on January 1, 2026. During the year they make the
+        transactions below at two institutions.
+      </p>
+      <div class="table-wrap" role="region" aria-labelledby="tfsa-ledger-caption" tabindex="0">
+        <table>
+          <caption id="tfsa-ledger-caption">Person A's 2026 TFSA ledger (synthetic example)</caption>
+          <thead>
+            <tr>
+              <th scope="col">Date</th>
+              <th scope="col">Institution</th>
+              <th scope="col">Kind</th>
+              <th scope="col" class="num">Amount</th>
+              <th scope="col" class="num">Room left</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>2026-01-01</td>
+              <td>CRA</td>
+              <td>CRA figure: opening room</td>
+              <td class="num">-</td>
+              <td class="num">10,000</td>
+            </tr>
+            <tr>
+              <td>2026-02-10</td>
+              <td>Bank 1</td>
+              <td>Contribution</td>
+              <td class="num">5,000</td>
+              <td class="num">5,000</td>
+            </tr>
+            <tr>
+              <td>2026-05-03</td>
+              <td>Bank 1</td>
+              <td>Withdrawal (room comes back on 2027-01-01)</td>
+              <td class="num">2,000</td>
+              <td class="num">5,000</td>
+            </tr>
+            <tr>
+              <td>2026-06-15</td>
+              <td>Bank 1 to Brokerage 2</td>
+              <td>Direct transfer (not yet confirmed)</td>
+              <td class="num">3,000</td>
+              <td class="num">5,000</td>
+            </tr>
+            <tr>
+              <td>2026-09-01</td>
+              <td>Brokerage 2</td>
+              <td>Contribution</td>
+              <td class="num">4,000</td>
+              <td class="num">1,000</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Two TFSA rules are at work. A withdrawal does not give room back in the same year; the CRA adds it back on
+        January 1 of the next year. A qualifying transfer, made directly between your own TFSAs, does not affect room
+        at all.
+      </p>
+
+      <h3 id="side-by-side">Show an unconfirmed treatment as two cases</h3>
+      <p>
+        The June move has not been confirmed. If the institutions handled it as a direct transfer, it has no effect.
+        If Bank 1 paid the money out and Brokerage 2 took it in as a new deposit, it is a withdrawal plus a
+        contribution. Until a statement settles it, keep both cases in view:
+      </p>
+      <div class="table-wrap" role="region" aria-labelledby="tfsa-cases-caption" tabindex="0">
+        <table>
+          <caption id="tfsa-cases-caption">Effect of the June move under each case (synthetic example)</caption>
+          <thead>
+            <tr>
+              <th scope="col">Measure</th>
+              <th scope="col" class="num">Case A: direct transfer</th>
+              <th scope="col" class="num">Case B: withdrawal and new deposit</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Room left after September</th>
+              <td class="num">1,000</td>
+              <td class="num">-2,000</td>
+            </tr>
+            <tr>
+              <th scope="row">Excess amount</th>
+              <td class="num">0</td>
+              <td class="num">2,000</td>
+            </tr>
+            <tr>
+              <th scope="row">Tax at 1% a month, September to December</th>
+              <td class="num">0</td>
+              <td class="num">80</td>
+            </tr>
+            <tr>
+              <th scope="row">Room on 2027-01-01 (with the 7,500 limit for 2027)</th>
+              <td class="num">10,500</td>
+              <td class="num">10,500</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Both cases end the year in the same place, but only Case B owes tax on the way. Seeing that before the
+        September deposit is the reason to keep the cases side by side. Waiting until the transfer was confirmed, or
+        holding the September deposit to 2,000 or less, would avoid the risk in either case.
+      </p>
+
+      <h2 id="rrsp">RRSP points to record</h2>
+      <ul>
+        <li>
+          <strong>Start from the notice of assessment.</strong> The CRA works out each person's RRSP deduction limit.
+          The dollar limit for 2026 is 33,810, but most people's own limit is different.
+        </li>
+        <li>
+          <strong>The 2,000 cushion is a margin for error, not extra room.</strong> The 1% monthly tax applies to
+          unused contributions that are more than 2,000 above your deduction limit. The cushion is only available to
+          people who were 18 or older at some point in the year. Amounts inside it are not taxed, but they cannot be
+          deducted until you have room for them.
+        </li>
+        <li>
+          <strong>Any excess tax is reported on a T1-OVP return</strong>, due 90 days after the end of the year.
+        </li>
+        <li>
+          <strong>Direct transfers are not contributions.</strong> The CRA says amounts transferred directly to your
+          RRSP do not affect your deduction limit. Record them as transfers so they are not counted against your room.
+        </li>
+        <li>
+          <strong>Spousal RRSPs carry a three-year window.</strong> If the contributing spouse put money into any
+          spousal RRSP in the year of a withdrawal or either of the two years before it, the withdrawal can be taxed
+          in the contributor's hands. For example, if the last contribution was in 2025, a withdrawal in 2027 falls
+          inside the window and one in 2028 does not. Recording the contributor on each row makes the window easy to
+          see.
+        </li>
+      </ul>
+
+      <h2 id="fhsa-resp">FHSA and RESP points to record</h2>
+      <ul>
+        <li>
+          <strong>FHSA:</strong> participation room is 8,000 a year, with a 40,000 lifetime limit. Up to 8,000 of unused
+          room can carry forward. Transfers in from an RRSP use FHSA room. The account must be closed by
+          December 31 of the year of the earliest of three events: the 15th anniversary of opening your first FHSA,
+          turning 71, or the year after your first qualifying withdrawal.
+        </li>
+        <li>
+          <strong>RESP:</strong> the limit is 50,000 per beneficiary over their lifetime, across all RESPs, with no
+          annual limit. Government grants paid into the plan do not count as contributions. If more than one person
+          contributes for the same child, share the ledger with them.
+        </li>
+      </ul>
+
+      <h2 id="routine">When to check</h2>
+      <p>
+        Update the ledger as transactions happen, reconcile it during the
+        <a href="./monthly-review.html">monthly review</a>, and compare it with the CRA after each notice of
+        assessment and early in each new year.
+      </p>
+
+      <h2 id="sources">Sources</h2>
+      <ul class="sources">
+        <li>
+          CRA,
+          <a href="https://www.canada.ca/en/revenue-agency/services/tax/registered-plans-administrators/pspa/mp-rrsp-dpsp-tfsa-limits-ympe.html">MP, DB, RRSP, DPSP, ALDA, TFSA limits, YMPE and the YAMPE</a>
+          (checked 2026-12-17)
+        </li>
+        <li>
+          CRA,
+          <a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/contributing/calculate-room.html">Calculate your TFSA contribution room</a>
+          (checked 2026-12-17)
+        </li>
+        <li>
+          CRA,
+          <a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/withdraw.html">Withdrawing from a TFSA</a>
+          (checked 2026-12-17)
+        </li>
+        <li>
+          CRA,
+          <a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/contributing/overcontribute.html">What happens if you overcontribute to a TFSA</a>
+          (checked 2026-12-17)
+        </li>
+        <li>
+          CRA,
+          <a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/contributing-a-rrsp-prpp/what-happens-you-over-your-rrsp-prpp-deduction-limit.html">Excess RRSP contributions</a>
+          (checked 2026-12-20)
+        </li>
+        <li>
+          CRA,
+          <a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/contributing-a-rrsp-prpp/contributions-affect-your-rrsp-prpp-deduction-limit.html">How contributions affect your RRSP deduction limit</a>
+          (checked 2026-12-20)
+        </li>
+        <li>
+          CRA,
+          <a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/making-withdrawals/withdrawing-spousal-common-law-partner-rrsps.html">Withdrawing from spousal or common-law partner RRSPs</a>
+          (checked 2026-12-20)
+        </li>
+        <li>
+          CRA,
+          <a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/contributing-your-fhsa.html">Participating in your FHSAs</a>
+          (checked 2026-12-17)
+        </li>
+        <li>
+          CRA,
+          <a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/closing-your-fhsa.html">Closing your FHSA</a>
+          (checked 2026-12-20)
+        </li>
+        <li>
+          Government of Canada,
+          <a href="https://www.canada.ca/en/services/benefits/education/education-savings/managing-plan.html">Managing the Registered Education Savings Plan, taxes and transfers</a>
+          (checked 2026-12-20)
+        </li>
+      </ul>
+    </main>
+
+    <footer>
+      <p>General information about Canadian rules and my own practices, not financial advice. Last reviewed 2026-12-20.</p>
+    </footer>
+  </body>
+</html>

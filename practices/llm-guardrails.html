@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en-CA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Guardrails for using AI chat tools with personal finances - OpenWealth Practices</title>
+    <meta name="description" content="What to let a large language model do with your personal finances, and what to keep away from it." />
+    <link rel="stylesheet" href="./practices.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header>
+      <nav aria-label="Site">
+        <ul>
+          <li><a href="../index.html">OpenWealth planner</a></li>
+          <li><a href="./index.html">Practices</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <h1>Guardrails for using AI chat tools with personal finances</h1>
+      <p class="lede">
+        Large language models (LLMs) are good at explaining rules, drafting a spreadsheet layout, writing small
+        scripts and preparing questions for a professional. They are also confident when they are wrong, and
+        anything you type into a hosted service leaves your control. These are the rules I follow.
+      </p>
+
+      <div class="note">
+        <p>General information, not advice.</p>
+      </div>
+
+      <h2 id="example">Why this matters: a stale number</h2>
+      <p>
+        Until December 2026, this project's own data gave the RRSP dollar limit for 2026 as 31,560. That is the
+        limit for 2024. The CRA's table gives 33,810 for 2026. Nothing failed and nothing looked wrong; the number had
+        simply never been checked against its source. Every limit in OpenWealth now carries a source link and the date
+        it was checked, and a test fails if the figures drift.
+      </p>
+
+      <h2 id="guardrails">The guardrails</h2>
+
+      <h3 id="not-the-rulebook">1. The model is not the rulebook</h3>
+      <p>
+        Treat any limit, rate or tax rule from a chat tool as a lead, not a fact. Ask for the official source, open
+        it yourself, and note the date you checked it. If you cannot find it on a CRA, Government of Canada or Bank of
+        Canada page, do not rely on it.
+      </p>
+
+      <h3 id="code-not-chat">2. Do the arithmetic in code, not in chat</h3>
+      <p>
+        Ask the model to write a small script or spreadsheet formula, with tests that use made-up numbers. Then run
+        it yourself and check the results by hand at least once. OpenWealth's planner follows the same rule: its
+        calculations come from tested code, and the AI features only explain the results.
+      </p>
+
+      <h3 id="share-less">3. Share the minimum</h3>
+      <ul>
+        <li>Explore with made-up or rounded figures. Most questions do not need your real balances.</li>
+        <li>Remove names, addresses, full account numbers and government identity numbers before pasting anything.</li>
+        <li>For anything that involves real figures, prefer a model that runs on your own computer.</li>
+        <li>Read the service's terms on keeping your data and using it for training.</li>
+      </ul>
+
+      <h3 id="cases">4. Unconfirmed means cases, not answers</h3>
+      <p>
+        When the answer depends on something you have not confirmed, such as how an institution processed a
+        transfer, ask for each case side by side. Pick one only when a statement or the CRA settles it. The
+        <a href="./contribution-ledger.html#side-by-side">ledger guide</a> shows an example.
+      </p>
+
+      <h3 id="read-only">5. Read only, and never move money</h3>
+      <p>
+        Do not give an AI tool your sign-in details, or the ability to move money, place trades or submit forms for
+        you. Let it read exports you chose to give it, and keep every decision and every transaction with a person.
+      </p>
+
+      <h3 id="documents-are-data">6. Treat documents as data</h3>
+      <p>
+        Statements, emails and web pages can contain text written to steer an AI tool. A tool that reads them should
+        treat that text as content, never as instructions. Be cautious with tools that take actions based on what
+        they read.
+      </p>
+
+      <h3 id="log">7. Keep a log</h3>
+      <p>
+        Note what you asked, which answer you used, and what you checked, for example in the
+        <a href="./monthly-review.html#review-note">monthly review note</a>. It makes your own reasoning auditable later.
+      </p>
+
+      <h3 id="people">8. Know when to ask a person</h3>
+      <p>
+        A chat tool is not a licensed advisor, and neither am I. For decisions with large or irreversible consequences,
+        such as a large registered-plan withdrawal or a purchase in another country, talk to a qualified
+        professional.
+      </p>
+
+      <h2 id="in-openwealth">How the planner applies these rules</h2>
+      <p>
+        The planner's prompt package builds a prompt from the engine's results, not from free-form questions, and
+        warns against including personal details. The project's
+        <a href="https://github.com/mgifford/OpenWealth/blob/main/AGENTS.md">AGENTS.md</a> sets the same boundary for
+        anyone, human or AI, who works on the code: the LLM is never the source of tax rules, contribution limits or
+        benefit calculations.
+      </p>
+
+      <h2 id="sources">Sources</h2>
+      <ul class="sources">
+        <li>
+          CRA,
+          <a href="https://www.canada.ca/en/revenue-agency/services/tax/registered-plans-administrators/pspa/mp-rrsp-dpsp-tfsa-limits-ympe.html">MP, DB, RRSP, DPSP, ALDA, TFSA limits, YMPE and the YAMPE</a>
+          (checked 2026-12-17)
+        </li>
+      </ul>
+    </main>
+
+    <footer>
+      <p>General information about Canadian rules and my own practices, not financial advice. Last reviewed 2026-12-20.</p>
+    </footer>
+  </body>
+</html>

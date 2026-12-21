@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en-CA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Practices - OpenWealth</title>
+    <meta name="description" content="How the OpenWealth maintainer keeps financial records, checks registered-plan room and reviews a plan each month. General information, not advice." />
+    <link rel="stylesheet" href="./practices.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header>
+      <nav aria-label="Site">
+        <ul>
+          <li><a href="../index.html">OpenWealth planner</a></li>
+          <li><a href="./index.html" aria-current="page">Practices</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <h1>Practices</h1>
+      <p class="lede">
+        These guides describe how I keep my household's financial records, check contribution room and review
+        plans each month. They are written for Canadians and come out of my own research and planning.
+      </p>
+
+      <div class="note">
+        <p>
+          <strong>General information, not advice.</strong> I am not a licensed financial advisor. The examples
+          use made-up numbers and people. Tax rules change, so check the linked sources, or a qualified
+          professional, before you act.
+        </p>
+      </div>
+
+      <h2 id="guides">Guides</h2>
+      <ul class="guide-list">
+        <li>
+          <a href="./contribution-ledger.html">Keep one ledger of registered-plan contributions</a>: track TFSA,
+          RRSP, FHSA and RESP activity across every institution in one place, and check it against CRA figures.
+        </li>
+        <li>
+          <a href="./near-term-cash-fund.html">Use a separate cash fund for a near-term goal</a>: why a purchase
+          a few years away may be better funded from savings set aside for it than from RRSP withdrawals.
+        </li>
+        <li>
+          <a href="./monthly-review.html">Review the plan every month, with alert thresholds</a>: a short, repeatable
+          routine and the signals that should make you stop and look.
+        </li>
+        <li>
+          <a href="./local-first-records.html">Keep records local first, with encrypted backups</a>: own your
+          financial data as plain files and back it up without handing it to anyone.
+        </li>
+        <li>
+          <a href="./llm-guardrails.html">Guardrails for using AI chat tools with personal finances</a>: what
+          to let a large language model do, and what to keep away from it.
+        </li>
+      </ul>
+
+      <h2 id="how-facts-are-handled">How these guides handle facts</h2>
+      <ul>
+        <li>
+          Limits, rates and tax rules link to the official Canada Revenue Agency (CRA), Government of Canada or Bank of
+          Canada page they came from, with the date it was checked.
+        </li>
+        <li>
+          Figures from the CRA, such as the room shown on a notice of assessment, are treated as evidence. When
+          records disagree with them, the guides say to investigate rather than overwrite either side.
+        </li>
+        <li>
+          Where a tax treatment is not confirmed, the guides show the possible cases side by side instead of
+          picking one.
+        </li>
+        <li>
+          The same limits are used by the planner's engine. They are stored with their source and checked date in
+          <a href="https://github.com/mgifford/OpenWealth/blob/main/data/public/tax/account-rules.ca-2026.json">account-rules.ca-2026.json</a>.
+        </li>
+      </ul>
+
+      <h2 id="contribute">Suggest a correction</h2>
+      <p>
+        If a rule here is wrong or out of date, please
+        <a href="https://github.com/mgifford/OpenWealth/issues">open an issue on GitHub</a> with a link to the source.
+      </p>
+    </main>
+
+    <footer>
+      <p>General information about Canadian rules and my own practices, not financial advice. Last reviewed 2026-12-20.</p>
+    </footer>
+  </body>
+</html>

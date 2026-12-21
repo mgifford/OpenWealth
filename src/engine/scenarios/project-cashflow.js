@@ -1,4 +1,4 @@
-import { applyAccountFlows, getAccountRules } from "../accounts/index.js";
+import { applyAccountFlows, getAccountRules, hasLifetimeCap } from "../accounts/index.js";
 import { annualCppAtStartAge, annualOasAtStartAge } from "../benefits/index.js";
 import { planWithdrawals } from "./withdrawal-strategies/index.js";
 
@@ -115,7 +115,12 @@ export function projectCashflow(input) {
     },
     warnings: [
       "Informational model only; not financial advice.",
-      "Deterministic engine output depends on provided assumptions."
+      "Deterministic engine output depends on provided assumptions.",
+      ...(household.accounts.some((account) => hasLifetimeCap(account.account_type))
+        ? [
+            "FHSA and RESP lifetime limits are counted from the first projection year; contributions made before then are not included."
+          ]
+        : [])
     ],
     annualProjection
   };

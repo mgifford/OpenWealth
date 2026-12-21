@@ -1,1 +1,1 @@
-export { applyAnnualAccountFlow, applyAccountFlows, getAccountRules } from "./rules.js";
+export { applyAnnualAccountFlow, applyAccountFlows, getAccountRules, hasLifetimeCap } from "./rules.js";

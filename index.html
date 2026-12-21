@@ -22,6 +22,7 @@
         --danger: #9f2424;
         --card: #ffffff;
         --border: #d7d0c1;
+        --on-accent: #ffffff;
       }
 
       :root[data-theme="light"] {
@@ -35,6 +36,7 @@
         --danger: #9f2424;
         --card: #ffffff;
         --border: #d7d0c1;
+        --on-accent: #ffffff;
       }
 
       :root[data-theme="dark"] {
@@ -48,6 +50,7 @@
         --danger: #ff8787;
         --card: #173035;
         --border: #31535a;
+        --on-accent: #0f1a1c;
       }
 
       @media (prefers-color-scheme: dark) {
@@ -61,6 +64,7 @@
           --danger: #ff8787;
           --card: #173035;
           --border: #31535a;
+          --on-accent: #0f1a1c;
         }
       }
 
@@ -352,7 +356,7 @@
         left: 0.75rem;
         top: -44px;
         background: var(--accent-strong);
-        color: #fff;
+        color: var(--on-accent);
         padding: 0.45rem 0.7rem;
         border-radius: 8px;
         z-index: 10;
@@ -428,7 +432,7 @@
 
       button {
         background: var(--accent);
-        color: #fff;
+        color: var(--on-accent);
         border: none;
         font-weight: 600;
         cursor: pointer;
@@ -1096,7 +1100,7 @@
           <button id="export-household-yaml" type="button">Save profile to YAML file</button>
           <button id="import-household-yaml" type="button">Load saved YAML profile</button>
         </div>
-        <input id="household-yaml-file" class="sr-only" type="file" accept=".yaml,.yml,text/yaml,application/x-yaml" />
+        <input id="household-yaml-file" type="file" accept=".yaml,.yml,text/yaml,application/x-yaml" aria-label="Saved YAML profile file" hidden />
       </section>
 
       <section aria-labelledby="prompt-package-heading">

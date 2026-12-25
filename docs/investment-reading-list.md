@@ -195,7 +195,7 @@ reflect these principles:
 ## Canadian-Specific Resources
 
 The books above are a mix of Canadian and American titles. For Canadian planning specifics relevant to TFSA, RRSP,
-FHSA, RESP, CPP, and OAS, refer to:
+FHSA, RESP, non-registered accounts, CPP, and OAS, refer to:
 
 - **Canada Revenue Agency (CRA)** — [canada.ca/taxes](https://www.canada.ca/en/services/taxes.html)
 - **Financial Consumer Agency of Canada (FCAC)** — [canada.ca/fcac](https://www.canada.ca/en/financial-consumer-agency.html)
@@ -203,6 +203,7 @@ FHSA, RESP, CPP, and OAS, refer to:
 - **Canadian Couch Potato** — evidence-based passive investing for Canadian investors
   ([canadiancouchpotato.com](https://canadiancouchpotato.com))
 - **The MoneySense ETF All-Stars** — annual list of recommended low-cost ETFs for Canadians
+- **[Pooled adjusted cost base across brokerages](https://mycostbase.ca/blog/pooled-adjusted-cost-base-multiple-brokerages/)** — Worked example for the same investment held across Canadian taxable accounts.
 
 These resources are freely available and directly applicable to the account types and tax rules that OpenWealth
 models.

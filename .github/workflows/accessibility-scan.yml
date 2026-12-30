@@ -14,7 +14,6 @@ on:
       - "package.json"
       - "package-lock.json"
       - ".github/workflows/accessibility-scan.yml"
-      - ".pa11yci.json"
   pull_request:
     paths:
       - "src/**"
@@ -27,20 +26,22 @@ on:
       - "package.json"
       - "package-lock.json"
       - ".github/workflows/accessibility-scan.yml"
-      - ".pa11yci.json"
   workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
-  a11y:
+  site-check:
+    name: Site check
     runs-on: ubuntu-latest
     timeout-minutes: 15
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Setup Node
         uses: actions/setup-node@v4
@@ -59,52 +60,21 @@ jobs:
           mkdir -p dist/a11y
           cp tests/fixtures/reports/report.expected.html dist/a11y/report.html
 
-      - name: Start static server
-        run: |
-          python3 -m http.server 4173 --directory dist > /tmp/openwealth-a11y-server.log 2>&1 &
-          echo $! > /tmp/openwealth-a11y-server.pid
-          sleep 2
-
-      - name: Scan app shell (index)
-        run: npx --yes pa11y-ci --config .pa11yci.json http://127.0.0.1:4173/index.html
-
-      - name: Scan standalone inflation meter page
-        run: npx --yes pa11y-ci --config .pa11yci.json http://127.0.0.1:4173/inflation-meter.html
-
-      - name: Scan standalone liquidity levers page
-        run: npx --yes pa11y-ci --config .pa11yci.json http://127.0.0.1:4173/liquidity-levers.html
-
-      - name: Scan Practices guides
-        run: |
-          for page in index contribution-ledger near-term-cash-fund monthly-review local-first-records llm-guardrails; do
-            npx --yes pa11y-ci --config .pa11yci.json "http://127.0.0.1:4173/practices/${page}.html"
-          done
-
-      - name: Scan generated report HTML fixture
-        run: npx --yes pa11y-ci --config .pa11yci.json http://127.0.0.1:4173/a11y/report.html
-
-      - name: Stop static server
-        if: always()
-        run: |
-          if [ -f /tmp/openwealth-a11y-server.pid ]; then
-            kill "$(cat /tmp/openwealth-a11y-server.pid)" || true
-          fi
-
-      - name: Accessibility summary
-        if: success()
-        run: |
-          {
-            echo "## Accessibility Scan";
-            echo "- target: dist/index.html";
-            echo "- target: dist/inflation-meter.html";
-            echo "- target: dist/liquidity-levers.html";
-            echo "- target: dist/practices/*.html";
-            echo "- target: dist/a11y/report.html";
-            echo "- engine: pa11y-ci";
-            echo "- result: pass";
-          } >> "$GITHUB_STEP_SUMMARY"
-
-      - name: Failure annotation
-        if: failure()
-        run: |
-          echo "::error title=Accessibility scan failed::Pa11y reported at least one accessibility violation."
+      # Checks for axe-core WCAG 2.2 A and AA failures, JavaScript errors, missing
+      # files and broken internal links. Only problems that are not already on the
+      # live site fail. See "CI Accessibility Scanning" in ACCESSIBILITY.md.
+      - name: Check the built site
+        uses: mgifford/tune-my-repos/.github/actions/site-check@493c074b1216f657f92da3d1567ecab147f392b2
+        with:
+          site-dir: ./dist
+          pages: |
+            /
+            /inflation-meter.html
+            /liquidity-levers.html
+            /practices/index.html
+            /practices/contribution-ledger.html
+            /practices/near-term-cash-fund.html
+            /practices/monthly-review.html
+            /practices/local-first-records.html
+            /practices/llm-guardrails.html
+            /a11y/report.html

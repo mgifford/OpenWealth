@@ -83,9 +83,14 @@ Recommended assistive technology checks:
 
 ### CI Accessibility Scanning
 
-Automated scanning runs via `pa11y-ci` in GitHub Actions on every push to `main` and on pull requests that touch UI or report files.
+The `Site check` job in [`accessibility-scan.yml`](.github/workflows/accessibility-scan.yml) runs on pull requests, and on pushes to `main`, that touch UI or report files. It uses the [shared site check](https://github.com/mgifford/tune-my-repos/blob/main/ACCESSIBILITY.md) kept in the tune-my-repos repository.
 
-The `.pa11yci.json` config at the repo root passes `--no-sandbox` and `--disable-setuid-sandbox` to Chromium. This is required on Ubuntu 24.04+ GitHub Actions runners where AppArmor restricts unprivileged user namespaces. These flags are only used in the CI environment; they have no effect on manual or production accessibility testing.
+- It checks the app shell, the inflation and liquidity pages, the Practices guides and a sample report, in light and dark mode.
+- It fails on problems the live site does not already have: axe-core failures for WCAG 2.2 A and AA rules, JavaScript errors, missing files and broken internal links. The sample report is not on the live site, so any failure there counts as new.
+- It lists results axe-core could not decide, and pages that scroll sideways at 320 CSS pixels, for a person to review.
+- It checks each page as it first loads. It does not fill in forms or run a scenario, and does not test keyboard use, focus, forced colours or assistive technology.
+
+To see the results, open the job summary. When you add a page, add it to `pages` in the workflow.
 
 ## 6. Severity and Prioritization
 

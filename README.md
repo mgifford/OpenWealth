@@ -115,7 +115,7 @@ kitty-specs/
   ## Workflow Matrix
 
   - `ci.yml`: lint + schema + unit + integration + regression + build
-  - `accessibility-scan.yml`: automated pa11y checks for app shell, standalone inflation page, and report HTML fixture
+  - `accessibility-scan.yml`: shared site check (axe-core, broken links, JavaScript errors) for the app shell, standalone pages, Practices guides, and report HTML fixture
   - `pages-deploy.yml`: PR preview artifact and main branch Pages deployment
   - `data-refresh.yml`: scheduled/dispatch public dataset checksum + changelog artifacts
   - `batch-scenarios.yml`: scheduled/dispatch synthetic batch report artifacts
